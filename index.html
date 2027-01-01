@@ -109,7 +109,7 @@ function entry(voice,old){
  const cur=app()||S.apps.find(x=>x.list===view.list)||S.apps[0];
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  const opts=l=>S.apps.filter(x=>x.list===l).map(x=>[x.id,esc(x.name)]);
- dialog(`${voice?(SR?`<div class="row"><button id="rec">🎤 ابدأ التسجيل</button><span id="st"></span></div>`:`<p class="live">متصفحك ما يدعم تحويل الصوت. اكتب النص أو استخدم ميكروفون لوحة المفاتيح.</p>`):""}<textarea id="tx" rows="4" placeholder="النص">${esc(old?.t||"")}</textarea><div class="row">${old?"":sel("l",Object.entries(LISTS),cur.list)+sel("ap",opts(cur.list),cur.id)}${sel("p",[...P().entries()],old?.p??+($("#qp")?.value??2))}${sel("k",[["تعديل","تعديل"],["ملاحظة","ملاحظة"]],old?.k)}</div>`,()=>{
+ dialog(`${voice?(SR?`<div class="row"><button id="rec">🎤 ابدأ التسجيل</button><span id="st"></span></div>`:`<p class="live">متصفحك ما يدعم تحويل الصوت. اكتب النص أو استخدم ميكروفون لوحة المفاتيح.</p>`):""}<textarea id="tx" rows="4" placeholder="النص">${esc(old?.t||"")}</textarea><div class="row">${old?"":sel("l",Object.entries(LISTS),cur.list)+sel("ap",opts(cur.list),cur.id)}${sel("p",[...P().entries()],old?.p??+($("#qp")?.value??2))}${sel("k",[["تعديل","تعديل"],["ملاحظة","ملاحظة"],["إضافة","إضافة"]],old?.k)}</div>`,()=>{
   const t=$("#tx").value.trim(), target=old?cur:S.apps.find(x=>x.id===$("#ap").value);
   if(!t||!target){toast("اكتب النص واختر التطبيق");return false}
   const v={t,p:+$("#p").value,k:$("#k").value};
@@ -212,7 +212,7 @@ let drag;
 document.addEventListener("dragstart",e=>drag=e.target.closest(".task")?.dataset.id);
 document.addEventListener("dragover",e=>{if(drag&&e.target.closest(".task"))e.preventDefault()});
 document.addEventListener("drop",e=>{const o=e.target.closest(".task")?.dataset.id,a=app();if(a&&drag&&o&&o!==drag){e.preventDefault();swap(a,a.tasks.find(t=>t.id===drag),a.tasks.find(t=>t.id===o))}drag=null});
-$("#file").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.pr&&!(d.pr.length===4&&d.pr.every(x=>typeof x==="string")))throw 0;if(!d.apps.every(a=>a.id&&LISTS[a.list]&&a.tasks.every(t=>/^[a-z0-9]+$/.test(t.id)&&PR0[t.p]&&["تعديل","ملاحظة"].includes(t.k))&&/^[a-z0-9]+$/.test(a.id)))throw 0;change(()=>S=d,"تم الاستيراد")}catch{toast("الملف مو نسخة صحيحة")}e.target.value=""};
+$("#file").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.pr&&!(d.pr.length===4&&d.pr.every(x=>typeof x==="string")))throw 0;if(!d.apps.every(a=>a.id&&LISTS[a.list]&&a.tasks.every(t=>/^[a-z0-9]+$/.test(t.id)&&PR0[t.p]&&["تعديل","ملاحظة","إضافة"].includes(t.k))&&/^[a-z0-9]+$/.test(a.id)))throw 0;change(()=>S=d,"تم الاستيراد")}catch{toast("الملف مو نسخة صحيحة")}e.target.value=""};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
 window.addEventListener("online",sync);
 document.documentElement.dataset.theme=load("mp-theme","light");
