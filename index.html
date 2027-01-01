@@ -36,13 +36,17 @@ dialog>*{margin-bottom:10px}
 #toast{position:fixed;bottom:90px;inset-inline:16px;margin:auto;max-width:420px;background:var(--tx);color:var(--bg);border-radius:12px;padding:10px 14px}
 #toast[hidden]{display:none}
 .live{color:var(--p0);font-weight:700}
+.link-box{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:.85rem}
+.link-box a{color:var(--ac);text-decoration:none;word-break:break-all}
+.link-box a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <header class="row"><nav id="crumb" class="grow row"></nav>
-<button data-a="sync" id="sync">مزامنة</button>
-<button data-a="theme" aria-label="الوضع الليلي">🌓</button>
-<button data-a="menu" aria-label="النسخ الاحتياطي">⋯</button></header>
+<button data-a="logout" id="logout" class="mini">خروج</button>
+<button data-a="sync" id="sync" class="mini">مزامنة</button>
+<button data-a="theme" class="mini" aria-label="الوضع الليلي">🌓</button>
+<button data-a="menu" class="mini" aria-label="النسخ الاحتياطي">⋯</button></header>
 <main><input type="search" id="q" placeholder="بحث سريع"><div id="view"></div></main>
 <footer><div class="row"><button class="grow" data-a="add">＋ إضافة مكتوبة</button><button class="pri grow" data-a="mic">🎤 إدخال صوتي</button></div></footer>
 <div id="toast" hidden></div>
@@ -53,6 +57,7 @@ const URL_="https://kumwvoqrmrxjloboyexq.supabase.co", KEY="sb_publishable_SOJrr
 const DEF=()=>({me:"تطبيقاتي",dad:"تطبيقات أبوي"}), OWNER="abdullahfak03@gmail.com", PR0=["عاجل","مهم","عادي","لاحقاً"], P=()=>(S.pr||PR0).map(esc);
 const $=s=>document.querySelector(s), uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const safeUrl=u=>{try{const p=new URL(u.trim());return(p.protocol==="https:"||p.protocol==="http:")?p.href:""}catch{return""}};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{toast("تعذّر الحفظ في المتصفح، صدّر نسخة احتياطية")}};
 const task=(t,p,k)=>({id:uid(),t,p,k,d:false});
@@ -66,7 +71,7 @@ function start(){
   else{if(own)S=old||{lists:DEF(),apps:[]};M.dirty=!!old}
   S.lists||=DEF();
  }
- $("#q").value="";$("#q").hidden=$("footer").hidden=$("#sync").hidden=$("[data-a=menu]").hidden=!A;
+ $("#q").value="";$("#q").hidden=$("footer").hidden=$("#logout").hidden=$("#sync").hidden=$("[data-a=menu]").hidden=!A;
  render();sync();
 }
 let view={}, F={s:"all",p:"all"}, timer, busy=false, rec=null;
@@ -77,7 +82,7 @@ function change(fn,msg){const old=JSON.stringify(S);fn();save();render();if(msg)
 let tt;function toast(msg,undo){const t=$("#toast");t.textContent=msg+" ";if(undo){const b=document.createElement("button");b.textContent="تراجع";b.className="mini";b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
 
 const count=as=>as.reduce((n,a)=>n+a.tasks.filter(t=>!t.d).length,0);
-const card=a=>`<div class="item row"><div class="grow open" data-a="open" data-id="${a.id}" tabindex="0"><b>${esc(a.name)}</b><br><small>${count([a])} مفتوحة</small></div><button class="mini" data-a="ren" data-id="${a.id}">تسمية</button><button class="mini" data-a="del" data-id="${a.id}">حذف</button></div>`;
+const card=a=>{const href=safeUrl(a.url||"");return `<div class="item row"><div class="grow open" data-a="open" data-id="${a.id}" tabindex="0"><b>${esc(a.name)}</b><br><small>${count([a])} مفتوحة</small>${href?`<div class="link-box"><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">🔗 فتح الرابط</a></div>`:""}</div><button class="mini" data-a="link" data-id="${a.id}">${a.url?"تعديل الرابط":"إضافة رابط"}</button><button class="mini" data-a="ren" data-id="${a.id}">تسمية</button><button class="mini" data-a="del" data-id="${a.id}">حذف</button></div>`};
 const row=(t,a,all)=>`<div class="item task row ${t.d?"done":""}" style="--c:var(--p${t.p})" draggable="${!all}" data-id="${t.id}"><input type="checkbox" data-a="check" data-app="${a.id}" data-id="${t.id}" ${t.d?"checked":""} aria-label="منجز"><div class="grow open" tabindex="0" data-a="edit" data-app="${a.id}" data-id="${t.id}"><span class="t">${esc(t.t)}</span><br><small>${t.k}${all?"، "+esc(a.name):""}</small></div><select class="mini pr" data-app="${a.id}" data-id="${t.id}" aria-label="الأولوية">${P().map((l,i)=>`<option value="${i}" ${i===t.p?"selected":""}>${l}</option>`).join("")}</select>${all?"":`<button class="mini" data-a="up" data-id="${t.id}" aria-label="أعلى">▲</button><button class="mini" data-a="down" data-id="${t.id}" aria-label="أسفل">▼</button>`}</div>`;
 const sel=(id,opts,val)=>`<select id="${id}">${opts.map(([v,l])=>`<option value="${v}" ${v==val?"selected":""}>${l}</option>`).join("")}</select>`;
 
@@ -92,14 +97,15 @@ function render(){
  $("#crumb").innerHTML=c;
  let h="";
  if(a){
+  const href=safeUrl(a.url||"");
   const shown=a.tasks.filter(t=>has(t.t)&&(F.s==="all"||t.d===(F.s==="done"))&&(F.p==="all"||t.p==F.p));
   const groups=P().map((l,i)=>{const g=shown.filter(t=>t.p===i);return g.length?`<h2 class="gh" style="--c:var(--p${i})">${l} (${g.filter(t=>!t.d).length} مفتوحة)</h2>${g.map(t=>row(t,a)).join("")}`:""}).join("");
-  h=`<h1>${esc(a.name)}</h1><div class="row"><input id="quick" class="grow" placeholder="اكتب واضغط إضافة">${sel("qp",[...P().entries()],2)}<button class="pri" data-a="quick">إضافة</button></div><div class="row" style="margin-top:8px">${sel("fs",[["all","الكل"],["open","غير منجز"],["done","منجز"]],F.s)}${sel("fp",[["all","كل الأولويات"],...P().entries()],F.p)}</div>${groups}${shown.length?"":"<p><small>ما فيه عناصر هنا.</small></p>"}<h2>اللي أخصه أعرفه</h2><textarea id="note" rows="6">${esc(a.note)}</textarea>`;
+  h=`<h1>${esc(a.name)}</h1><div class="row" style="margin-bottom:10px"><button class="mini" data-a="link" data-id="${a.id}">${a.url?"تعديل الرابط":"إضافة رابط"}</button>${href?`<a class="mini" href="${esc(href)}" target="_blank" rel="noopener noreferrer" style="border:1px solid var(--ln);border-radius:10px;text-decoration:none">🔗 فتح الرابط</a>`:""}</div><div class="row"><input id="quick" class="grow" placeholder="اكتب واضغط إضافة">${sel("qp",[...P().entries()],2)}<button class="pri" data-a="quick">إضافة</button></div><div class="row" style="margin-top:8px">${sel("fs",[["all","الكل"],["open","غير منجز"],["done","منجز"]],F.s)}${sel("fp",[["all","كل الأولويات"],...P().entries()],F.p)}</div>${groups}${shown.length?"":"<p><small>ما فيه عناصر هنا.</small></p>"}<h2>اللي أخصه أعرفه</h2><textarea id="note" rows="6">${esc(a.note)}</textarea>`;
  }else{
   for(const l in S.lists){
    const N=esc(S.lists[l]);
    if(view.list&&view.list!==l)continue;
-   const all=S.apps.filter(x=>x.list===l), found=all.filter(x=>has(x.name)||x.tasks.some(t=>has(t.t)));
+   const all=S.apps.filter(x=>x.list===l), found=all.filter(x=>has(x.name)||(x.url||"").toLowerCase().includes(q)||x.tasks.some(t=>has(t.t)));
    h+=view.list?`<h1>${N}</h1><div class="row"><button data-a="lren" data-id="${l}">تسمية القسم</button><button data-a="ldel" data-id="${l}">حذف القسم</button></div>${found.map(card).join("")}<button class="full" data-a="newapp" data-id="${l}">＋ تطبيق جديد</button>`
    :`<div class="item open" data-a="list" data-id="${l}" tabindex="0"><h2 style="margin:0">${N}</h2><small>${all.length} تطبيقات، ${count(all)} مهام مفتوحة</small></div><button class="mini" data-a="newapp" data-id="${l}">＋ إضافة إلى ${N}</button>`;
   }
@@ -191,15 +197,18 @@ function auth(path){
   A=sess;keep("mp-auth",A);start()
  }).catch(e=>toast("ما تم: "+e.message));
 }
+function signOut(){clearTimeout(timer);A=null;keep("mp-auth",null);$("#dlg").close();$("#sync").textContent="مزامنة";start()}
 const acts={
  signin:()=>auth("token?grant_type=password"),signup:()=>auth("signup"),
+ logout:()=>signOut(),
  newlist:()=>ask("اسم القسم أو الشخص","",v=>change(()=>S.lists[uid()]=v,"أضيف القسم")),
  lren:l=>ask("الاسم الجديد",S.lists[l],v=>change(()=>S.lists[l]=v,"تغيّر الاسم")),
  ldel:l=>change(()=>{delete S.lists[l];S.apps=S.apps.filter(a=>a.list!==l);view={}},"حُذف القسم"),
  home:()=>{view={};render()},
  list:id=>{view={list:id};render()},
  open:id=>{view={list:S.apps.find(a=>a.id===id).list,app:id};$("#q").value="";render()},
- newapp:l=>ask("اسم التطبيق","",v=>change(()=>S.apps.push({id:uid(),list:l,name:v,note:"",tasks:[]}),"تمت الإضافة")),
+ newapp:l=>ask("اسم التطبيق","",v=>change(()=>S.apps.push({id:uid(),list:l,name:v,url:"",note:"",tasks:[]}),"تمت الإضافة")),
+ link:id=>{const a=S.apps.find(x=>x.id===id);dialog(`<label>رابط المشروع (${esc(a.name)})<input id="u" type="url" dir="ltr" class="full" placeholder="https://..." value="${esc(a.url||"")}"></label>`,()=>{const raw=$("#u").value.trim();if(!raw){change(()=>delete a.url,"تم إزالة الرابط");return}const clean=safeUrl(raw);if(!clean){toast("اكتب رابطاً يبدأ بـ https:// أو http://");return false}change(()=>a.url=clean,"تم حفظ الرابط")})},
  ren:id=>{const a=S.apps.find(a=>a.id===id);ask("الاسم الجديد",a.name,v=>change(()=>a.name=v,"تغيّر الاسم"))},
  del:id=>change(()=>S.apps=S.apps.filter(a=>a.id!==id),"حُذف التطبيق"),
  rm:id=>($("#dlg").close(),change(()=>app().tasks=app().tasks.filter(t=>t.id!==id),"حُذف العنصر")),
@@ -213,7 +222,7 @@ const acts={
  menu:()=>{dialog(`<button class="full" data-a="names">أسماء الأولويات</button><button class="full" id="ex">تصدير نسخة JSON</button><button class="full" id="im">استيراد نسخة JSON</button><button class="full" id="out">تسجيل خروج</button>`,()=>{},"تم");
   $("#ex").onclick=()=>{const a=document.createElement("a");a.href=window.URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="mashari3-backup.json";a.click()};
   $("#im").onclick=()=>{$("#dlg").close();$("#file").click()};
-  $("#out").onclick=()=>{clearTimeout(timer);A=null;keep("mp-auth",null);$("#dlg").close();$("#sync").textContent="مزامنة";start()}}
+  $("#out").onclick=()=>signOut()}
 };
 function move(id,dir){const a=app(),t=a.tasks.find(x=>x.id===id),g=a.tasks.filter(x=>x.p===t.p),o=g[g.indexOf(t)+dir];if(o)swap(a,t,o)}
 function swap(a,t,o){change(()=>{const i=a.tasks.indexOf(t),j=a.tasks.indexOf(o);a.tasks.splice(i,1);a.tasks.splice(j,0,t);t.p=o.p},"تغيّر الترتيب")}
