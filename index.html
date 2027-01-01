@@ -185,7 +185,11 @@ async function sync(){
 function auth(path){
  const email=$("#em").value.trim(), password=$("#pw").value;
  if(!email||password.length<6)return toast("اكتب البريد وكلمة مرور 6 خانات على الأقل");
- api("/auth/v1/"+path,{method:"POST",body:JSON.stringify({email,password})}).then(s=>{if(!s.access_token)return toast("تأكد من بريدك ثم سجّل دخول");A=s;keep("mp-auth",A);start()}).catch(e=>toast("ما تم: "+e.message));
+ api("/auth/v1/"+path,{method:"POST",body:JSON.stringify({email,password})}).then(s=>{
+  const sess=s.session||s;
+  if(!sess?.access_token)return toast("تأكد من بريدك ثم سجّل دخول");
+  A=sess;keep("mp-auth",A);start()
+ }).catch(e=>toast("ما تم: "+e.message));
 }
 const acts={
  signin:()=>auth("token?grant_type=password"),signup:()=>auth("signup"),
