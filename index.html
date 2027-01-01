@@ -84,9 +84,8 @@ function render(){
  let h="";
  if(a){
   const shown=a.tasks.filter(t=>has(t.t)&&(F.s==="all"||t.d===(F.s==="done"))&&(F.p==="all"||t.p==F.p));
-  const done=shown.filter(t=>t.d);
-  const groups=P().map((l,i)=>{const g=shown.filter(t=>!t.d&&t.p===i);return g.length?`<h2 class="gh" style="--c:var(--p${i})">${l} (${g.length})</h2>${g.map(t=>row(t,a)).join("")}`:""}).join("");
-  h=`<h1>${esc(a.name)}</h1><div class="row"><input id="quick" class="grow" placeholder="اكتب واضغط إضافة">${sel("qp",[...P().entries()],2)}<button class="pri" data-a="quick">إضافة</button></div><div class="row" style="margin-top:8px">${sel("fs",[["all","الكل"],["open","غير منجز"],["done","منجز"]],F.s)}${sel("fp",[["all","كل الأولويات"],...P().entries()],F.p)}</div>${groups}${done.length?`<details ${F.s==="done"?"open":""}><summary>المنجز (${done.length})</summary>${done.map(t=>row(t,a)).join("")}</details>`:""}${shown.length?"":"<p><small>ما فيه عناصر هنا.</small></p>"}<h2>اللي أخصه أعرفه</h2><textarea id="note" rows="6">${esc(a.note)}</textarea>`;
+  const groups=P().map((l,i)=>{const g=shown.filter(t=>t.p===i);return g.length?`<h2 class="gh" style="--c:var(--p${i})">${l} (${g.filter(t=>!t.d).length} مفتوحة)</h2>${g.map(t=>row(t,a)).join("")}`:""}).join("");
+  h=`<h1>${esc(a.name)}</h1><div class="row"><input id="quick" class="grow" placeholder="اكتب واضغط إضافة">${sel("qp",[...P().entries()],2)}<button class="pri" data-a="quick">إضافة</button></div><div class="row" style="margin-top:8px">${sel("fs",[["all","الكل"],["open","غير منجز"],["done","منجز"]],F.s)}${sel("fp",[["all","كل الأولويات"],...P().entries()],F.p)}</div>${groups}${shown.length?"":"<p><small>ما فيه عناصر هنا.</small></p>"}<h2>اللي أخصه أعرفه</h2><textarea id="note" rows="6">${esc(a.note)}</textarea>`;
  }else{
   for(const l in LISTS){
    if(view.list&&view.list!==l)continue;
@@ -94,7 +93,7 @@ function render(){
    h+=view.list?`<h1>${LISTS[l]}</h1>${found.map(card).join("")}<button class="full" data-a="newapp" data-id="${l}">＋ تطبيق جديد</button>`
    :`<div class="item open" data-a="list" data-id="${l}" tabindex="0"><h2 style="margin:0">${LISTS[l]}</h2><small>${all.length} تطبيقات، ${count(all)} مهام مفتوحة</small></div><button class="mini" data-a="newapp" data-id="${l}">＋ إضافة إلى ${LISTS[l]}</button>`;
   }
-  if(!q&&!view.list){const u=S.apps.flatMap(x=>x.tasks.filter(t=>!t.d&&t.p===0).map(t=>row(t,x,true)));if(u.length)h+=`<h2 class="gh" style="--c:var(--p0)">${P()[0]} الآن (${u.length})</h2>`+u.join("")}
+  if(!q&&!view.list){const u=S.apps.flatMap(x=>x.tasks.filter(t=>t.p===0).map(t=>row(t,x,true)));if(u.length)h+=`<h2 class="gh" style="--c:var(--p0)">${P()[0]} الآن</h2>`+u.join("")}
   if(q)h+="<h2>نتائج في المهام</h2>"+S.apps.filter(x=>!view.list||x.list===view.list).flatMap(x=>x.tasks.filter(t=>has(t.t)).map(t=>row(t,x,true))).join("");
  }
  $("#view").innerHTML=h;
