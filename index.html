@@ -1,253 +1,212 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مشاريعي</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F6F7F5;--card:#fff;--tx:#1F2933;--mu:#52606D;--ln:#E2E5E0;--ac:#3F6B62;--on:#fff;--p0:#B4635A;--p1:#A9782F;--p2:#5B7F8C;--p3:#8A9199;color-scheme:light}
-:root[data-theme=dark]{--bg:#1B1F23;--card:#242A2F;--tx:#E4E7EB;--mu:#A3AFBA;--ln:#353D44;--ac:#82B3A7;--on:#14201D;--p0:#D69088;--p1:#D3A866;--p2:#8FB2BE;--p3:#7D868F;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 110px}
-main,header{max-width:640px;margin:auto;padding:12px 16px}
-button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:7px 12px}
-button{cursor:pointer}
-.pri{background:var(--ac);color:var(--on);border-color:var(--ac)}
-.dan{background:var(--p0);color:#fff;border-color:var(--p0)}
-input[type=search],textarea,.full{width:100%}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.grow{flex:1;min-width:0;overflow-wrap:anywhere}
-h1{font-size:1.5rem;margin:8px 0}
-h2{font-size:1.1rem;margin:24px 0 8px}
-small{color:var(--mu)}
-.item{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:8px 0}
-.open{cursor:pointer}
-.task{border-inline-start:5px solid var(--c)}
-.task .grow{flex-basis:calc(100% - 40px)}
-.done .t{text-decoration:line-through;color:var(--mu)}
-.mini{padding:5px 10px;font-size:.85rem;min-height:36px}
-.gh{color:var(--c);margin:18px 0 4px}
-summary{cursor:pointer;margin:14px 0;color:var(--mu)}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac)}
-footer{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--ln);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-footer .row{max-width:608px;margin:auto;flex-wrap:nowrap}
-dialog{width:min(94vw,520px);border:1px solid var(--ln);border-radius:16px;background:var(--bg);color:var(--tx)}
-dialog>*{margin-bottom:10px}
-#toast{position:fixed;bottom:90px;inset-inline:16px;margin:auto;max-width:420px;background:var(--tx);color:var(--bg);border-radius:12px;padding:10px 14px}
-#toast[hidden]{display:none}
-.live{color:var(--p0);font-weight:700}
-.link-box{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:.85rem}
-.link-box a{color:var(--ac);text-decoration:none;word-break:break-all}
-.link-box a:hover{text-decoration:underline}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشاريعي</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="مشاريعي">
+  <meta name="theme-color" content="#3F6B62">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --bg: #F6F7F5;
+      --card: #FFFFFF;
+      --text: #1A2421;
+      --muted: #5C6B66;
+      --accent: #3F6B62;
+      --gold: #C89B3C;
+      --border: #E2E7E4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+    .app-header {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .add-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .project-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .project-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn-delete {
+      background: transparent;
+      color: #B42318;
+      border: 1px solid #FECDCA;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
-<header class="row"><nav id="crumb" class="grow row"></nav>
-<button data-a="logout" id="logout" class="mini">خروج</button>
-<button data-a="sync" id="sync" class="mini">مزامنة</button>
-<button data-a="theme" class="mini" aria-label="الوضع الليلي">🌓</button>
-<button data-a="menu" class="mini" aria-label="النسخ الاحتياطي">⋯</button></header>
-<main><input type="search" id="q" placeholder="بحث سريع"><div id="view"></div></main>
-<footer><div class="row"><button class="grow" data-a="add">＋ إضافة مكتوبة</button><button class="pri grow" data-a="mic">🎤 إدخال صوتي</button></div></footer>
-<div id="toast" hidden></div>
-<dialog id="dlg"></dialog>
-<input type="file" id="file" accept=".json" hidden>
-<script>
-const URL_="https://kumwvoqrmrxjloboyexq.supabase.co", KEY="sb_publishable_SOJrrq2Zomsbv76RZ6XEyQ_ZJPU9K4b";
-const DEF=()=>({me:"تطبيقاتي",dad:"تطبيقات أبوي"}), OWNER="abdullahfak03@gmail.com", PR0=["عاجل","مهم","عادي","لاحقاً"], P=()=>(S.pr||PR0).map(esc);
-const $=s=>document.querySelector(s), uid=()=>Math.random().toString(36).slice(2,10);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const safeUrl=u=>{try{const p=new URL(u.trim());return(p.protocol==="https:"||p.protocol==="http:")?p.href:""}catch{return""}};
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{toast("تعذّر الحفظ في المتصفح، صدّر نسخة احتياطية")}};
-const task=(t,p,k)=>({id:uid(),t,p,k,d:false});
-let A=load("mp-auth",null), S={lists:{},apps:[]}, M={base:null,dirty:false};
-const K=n=>n+"-"+A.user.id;
-function start(){
- view={};F={s:"all",p:"all"};S={lists:{},apps:[]};M={base:null,dirty:false};
- if(A){
-  const mine=load(K("mp-data"),null), own=A.user.email.toLowerCase()===OWNER, old=own?load("mp-data",null):null;
-  if(mine){S=mine;M=load(K("mp-meta"),M)}
-  else{if(own)S=old||{lists:DEF(),apps:[]};M.dirty=!!old}
-  S.lists||=DEF();
- }
- $("#q").value="";$("#q").hidden=$("footer").hidden=$("#logout").hidden=$("#sync").hidden=$("[data-a=menu]").hidden=!A;
- render();sync();
-}
-let view={}, F={s:"all",p:"all"}, timer, busy=false, rec=null;
-const app=()=>S.apps.find(a=>a.id===view.app);
+  <header class="app-header">
+    <div class="brand">
+      <img src="icon.png" alt="أيقونة مشاريعي">
+      <div>
+        <h1>مشاريعي</h1>
+        <p>إدارة ومتابعة المشاريع والمهام</p>
+      </div>
+    </div>
+  </header>
 
-function save(){M.dirty=true;keep(K("mp-data"),S);keep(K("mp-meta"),M);clearTimeout(timer);timer=setTimeout(sync,1500)}
-function change(fn,msg){const old=JSON.stringify(S);fn();save();render();if(msg)toast(msg,()=>{S=JSON.parse(old);save();render()})}
-let tt;function toast(msg,undo){const t=$("#toast");t.textContent=msg+" ";if(undo){const b=document.createElement("button");b.textContent="تراجع";b.className="mini";b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+  <main class="container">
+    <form class="add-box" id="projectForm">
+      <input type="text" id="projectInput" placeholder="اكتب اسم المشروع الجديد..." required>
+      <button type="submit">إضافة</button>
+    </form>
+    <section class="projects-grid" id="projectsList"></section>
+  </main>
 
-const count=as=>as.reduce((n,a)=>n+a.tasks.filter(t=>!t.d).length,0);
-const card=a=>{const href=safeUrl(a.url||"");return `<div class="item row"><div class="grow open" data-a="open" data-id="${a.id}" tabindex="0"><b>${esc(a.name)}</b><br><small>${count([a])} مفتوحة</small>${href?`<div class="link-box"><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">🔗 فتح الرابط</a></div>`:""}</div><button class="mini" data-a="link" data-id="${a.id}">${a.url?"تعديل الرابط":"إضافة رابط"}</button><button class="mini" data-a="ren" data-id="${a.id}">تسمية</button><button class="mini" data-a="del" data-id="${a.id}">حذف</button></div>`};
-const row=(t,a,all)=>`<div class="item task row ${t.d?"done":""}" style="--c:var(--p${t.p})" draggable="${!all}" data-id="${t.id}"><input type="checkbox" data-a="check" data-app="${a.id}" data-id="${t.id}" ${t.d?"checked":""} aria-label="منجز"><div class="grow open" tabindex="0" data-a="edit" data-app="${a.id}" data-id="${t.id}"><span class="t">${esc(t.t)}</span><br><small>${t.k}${all?"، "+esc(a.name):""}</small></div><select class="mini pr" data-app="${a.id}" data-id="${t.id}" aria-label="الأولوية">${P().map((l,i)=>`<option value="${i}" ${i===t.p?"selected":""}>${l}</option>`).join("")}</select>${all?"":`<button class="mini" data-a="up" data-id="${t.id}" aria-label="أعلى">▲</button><button class="mini" data-a="down" data-id="${t.id}" aria-label="أسفل">▼</button>`}<button class="mini" data-a="rm" data-app="${a.id}" data-id="${t.id}" aria-label="حذف">🗑</button></div>`;
-const sel=(id,opts,val)=>`<select id="${id}">${opts.map(([v,l])=>`<option value="${v}" ${v==val?"selected":""}>${l}</option>`).join("")}</select>`;
+  <script>
+    const STORAGE_KEY = "mashari3_projects_v1";
+    const form = document.getElementById("projectForm");
+    const input = document.getElementById("projectInput");
+    const list = document.getElementById("projectsList");
 
-function render(){
- if(!A){$("#crumb").innerHTML="<b>مشاريعي</b>";$("#view").innerHTML=`<h1>تسجيل الدخول</h1><input id="em" type="email" class="full" placeholder="البريد" dir="ltr" autocomplete="username"><br><br><input id="pw" type="password" class="full" placeholder="كلمة المرور" dir="ltr" autocomplete="current-password"><br><br><div class="row"><button class="pri grow" data-a="signin">دخول</button><button class="grow" data-a="signup">حساب جديد</button></div>`;return}
- if(view.list&&!(view.list in S.lists))view={};
- const q=$("#q").value.trim().toLowerCase(), has=s=>s.toLowerCase().includes(q), a=app();
- if(view.app&&!a)view.app=null;
- let c=`<button data-a="home">الرئيسية</button>`;
- if(view.list)c+=`<button data-a="list" data-id="${view.list}">${esc(S.lists[view.list])}</button>`;
- if(a)c+=`<b>${esc(a.name)}</b>`;
- $("#crumb").innerHTML=c;
- let h="";
- if(a){
-  const href=safeUrl(a.url||"");
-  const shown=a.tasks.filter(t=>has(t.t)&&(F.s==="all"||t.d===(F.s==="done"))&&(F.p==="all"||t.p==F.p));
-  const groups=P().map((l,i)=>{const g=shown.filter(t=>t.p===i);return g.length?`<h2 class="gh" style="--c:var(--p${i})">${l} (${g.filter(t=>!t.d).length} مفتوحة)</h2>${g.map(t=>row(t,a)).join("")}`:""}).join("");
-  h=`<h1>${esc(a.name)}</h1><div class="row" style="margin-bottom:10px"><button class="mini" data-a="link" data-id="${a.id}">${a.url?"تعديل الرابط":"إضافة رابط"}</button>${href?`<a class="mini" href="${esc(href)}" target="_blank" rel="noopener noreferrer" style="border:1px solid var(--ln);border-radius:10px;text-decoration:none">🔗 فتح الرابط</a>`:""}</div><div class="row"><input id="quick" class="grow" placeholder="اكتب واضغط إضافة">${sel("qp",[...P().entries()],2)}<button class="pri" data-a="quick">إضافة</button></div><div class="row" style="margin-top:8px">${sel("fs",[["all","الكل"],["open","غير منجز"],["done","منجز"]],F.s)}${sel("fp",[["all","كل الأولويات"],...P().entries()],F.p)}</div>${groups}${shown.length?"":"<p><small>ما فيه عناصر هنا.</small></p>"}<h2>اللي أخصه أعرفه</h2><textarea id="note" rows="6">${esc(a.note)}</textarea>`;
- }else{
-  for(const l in S.lists){
-   const N=esc(S.lists[l]);
-   if(view.list&&view.list!==l)continue;
-   const all=S.apps.filter(x=>x.list===l), found=all.filter(x=>has(x.name)||(x.url||"").toLowerCase().includes(q)||x.tasks.some(t=>has(t.t)));
-   h+=view.list?`<h1>${N}</h1><div class="row"><button data-a="lren" data-id="${l}">تسمية القسم</button><button data-a="ldel" data-id="${l}">حذف القسم</button></div>${found.map(card).join("")}<button class="full" data-a="newapp" data-id="${l}">＋ تطبيق جديد</button>`
-   :`<div class="item open" data-a="list" data-id="${l}" tabindex="0"><h2 style="margin:0">${N}</h2><small>${all.length} تطبيقات، ${count(all)} مهام مفتوحة</small></div><button class="mini" data-a="newapp" data-id="${l}">＋ إضافة إلى ${N}</button>`;
-  }
-  if(!view.list)h+=`<p><button class="full" data-a="newlist">＋ قسم جديد (لك أو لشخص)</button></p>`;
-  if(!q&&!view.list){const u=S.apps.flatMap(x=>x.tasks.filter(t=>t.p===0).map(t=>row(t,x,true)));if(u.length)h+=`<h2 class="gh" style="--c:var(--p0)">${P()[0]} الآن</h2>`+u.join("")}
-  if(q)h+="<h2>نتائج في المهام</h2>"+S.apps.filter(x=>!view.list||x.list===view.list).flatMap(x=>x.tasks.filter(t=>has(t.t)).map(t=>row(t,x,true))).join("");
- }
- $("#view").innerHTML=h;
-}
+    function loadProjects() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
 
-function dialog(html,ok,label="حفظ",okCls="pri"){const d=$("#dlg");if(d.open)d.close();d.innerHTML=html+`<div class="row"><button class="${okCls} grow" id="ok">${label}</button><button id="no">إلغاء</button></div>`;d.showModal();$("#ok").onclick=()=>{if(ok()!==false)d.close()};$("#no").onclick=()=>d.close()}
-$("#dlg").addEventListener("close",()=>{rec?.abort();rec=null});
-const ask=(title,val,fn)=>dialog(`<label>${title}<input id="v" class="full" value="${esc(val)}"></label>`,()=>{const v=$("#v").value.trim();if(!v)return false;fn(v)});
-const confirmDel=(msg,fn)=>dialog(`<p style="margin:4px 0 8px"><b>تأكيد الحذف</b></p><p style="margin:0"><small>${msg}</small></p>`,fn,"نعم، احذف","dan");
+    function saveProjects(projects) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    }
 
-function entry(voice,old){
- if(!S.apps.length)return toast("أضف تطبيقاً أولاً");
- const cur=app()||S.apps.find(x=>x.list===view.list)||S.apps[0];
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- const opts=l=>S.apps.filter(x=>x.list===l).map(x=>[x.id,esc(x.name)]);
- dialog(`${voice?(SR?`<div class="row"><button id="rec">🎤 ابدأ التسجيل</button><span id="st"></span></div>`:`<p class="live">متصفحك ما يدعم تحويل الصوت. اكتب النص أو استخدم ميكروفون لوحة المفاتيح.</p>`):""}<textarea id="tx" rows="4" placeholder="النص">${esc(old?.t||"")}</textarea><div class="row">${old?"":sel("l",Object.entries(S.lists).map(([i,n])=>[i,esc(n)]),cur.list)+sel("ap",opts(cur.list),cur.id)}${sel("p",[...P().entries()],old?.p??+($("#qp")?.value??2))}${sel("k",[["تعديل","تعديل"],["ملاحظة","ملاحظة"],["إضافة","إضافة"]],old?.k)}</div>`,()=>{
-  const t=$("#tx").value.trim(), target=old?cur:S.apps.find(x=>x.id===$("#ap").value);
-  if(!t||!target){toast("اكتب النص واختر التطبيق");return false}
-  const v={t,p:+$("#p").value,k:$("#k").value};
-  change(()=>{if(old)Object.assign(target.tasks.find(x=>x.id===old.id),v);else target.tasks.push(task(v.t,v.p,v.k))},old?"تم التعديل":"أضيف إلى "+target.name);
- });
- if(old)$("#dlg").insertAdjacentHTML("beforeend",`<button class="full" data-a="rm" data-app="${cur.id}" data-id="${old.id}">حذف هذا العنصر</button>`);
- $("#p").onchange=e=>e.target.dataset.set=1;
- if(!old)$("#l").onchange=e=>$("#ap").innerHTML=opts(e.target.value).map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
- if(voice&&SR&&(!window.isSecureContext||window.self!==window.top))$("#st").textContent="لو ما سجّل، افتح التطبيق من رابط https في المتصفح مباشرة";
- if(voice&&SR){$("#rec").onclick=()=>listen(SR);listen(SR)}
-}
-function listen(SR){
- if(rec)return rec.halt();
- let on=true, err="", r, empty=0;
- const ui=(b,t)=>{if($("#rec")){$("#rec").textContent=b;$("#st").textContent=t;$("#st").className="live"}};
- const me=rec={halt(){on=false;r.stop()},abort(){on=false;r.abort()}};
- const end=()=>{if(rec===me){rec=null;ui("🎤 سجّل إضافة",err||"راجع النص ثم احفظ")}};
- const why={"not-allowed":"الميكروفون ممنوع. اسمح به من إعدادات الموقع","service-not-allowed":"فعّل Siri أو الإملاء من إعدادات الجهاز",network:"التفريغ يحتاج إنترنت","audio-capture":"ما لقيت ميكروفون","language-not-supported":"العربية غير مدعومة في هذا المتصفح"};
- const go=()=>{
-  const base=$("#tx").value;let got=false;
-  r=new SR();r.lang="ar-SA";r.interimResults=true;
-  r.onresult=e=>{if(rec!==me)return;got=true;const x=$("#tx");x.value=(base+" "+[...e.results].map(a=>a[0].transcript).join("")).trim();
-   const m=x.value.match(/^(عاجل|مهم|عادي|لاحقا)/), p=$("#p");if(m&&!p.dataset.set)p.value=["عاجل","مهم","عادي","لاحقا"].indexOf(m[1])};
-  r.onerror=e=>{if(e.error!=="no-speech"&&e.error!=="aborted"){on=false;err=why[e.error]||"تعذّر التسجيل: "+e.error}};
-  r.onend=()=>{empty=got?0:empty+1;if(on&&rec===me&&empty<3)go();else end()};
-  try{r.start();ui("⏹ إيقاف","● أسجّل الآن")}catch{err="تعذّر بدء التسجيل";end()}
- };
- go();
-}
-async function api(path,opt={},retry=true){
- const r=await fetch(URL_+path,{...opt,headers:{apikey:KEY,"Content-Type":"application/json",...(A&&{Authorization:"Bearer "+A.access_token}),...opt.headers}});
- if(r.status===401&&A&&retry){
-  const n=await fetch(URL_+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:A.refresh_token})});
-  if(n.ok){A=await n.json();keep("mp-auth",A);return api(path,opt,false)}
-  if(n.status===400){A=null;keep("mp-auth",null);start();throw Error("انتهت الجلسة، سجّل دخولك")}
- }
- const j=await r.json().catch(()=>null);
- if(!r.ok)throw Error(j?.message||j?.msg||j?.error_description||r.status);
- return j;
-}
-async function sync(){
- if(!A||busy)return;busy=true;const me=A.user.id;$("#sync").textContent="…";let again=false;
- try{
-  const [remote]=await api("/rest/v1/app_state?select=data,updated_at");
-  if(A?.user.id!==me)throw 0;
-  if(remote&&remote.updated_at!==M.base){
-   if(!M.dirty||confirm("فيه نسخة أحدث في السحابة وعندك تعديلات هنا. موافق = خذ نسخة السحابة، إلغاء = ارفع نسختك.")){
-    if(M.dirty)keep(K("mp-backup"),S);
-    S=remote.data;M={base:remote.updated_at,dirty:false};
-    S.lists||=DEF();keep(K("mp-data"),S);keep(K("mp-meta"),M);render();
-   }else M.base=remote.updated_at;
-  }
-  if(M.dirty||!remote){
-   const sent=JSON.stringify(S), now=Date.now();
-   const res=await api("/rest/v1/app_state"+(remote?"?updated_at=eq."+M.base:""),{method:remote?"PATCH":"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({data:JSON.parse(sent),updated_at:now})});
-   if(A?.user.id!==me)throw 0;
-   if(res.length){again=JSON.stringify(S)!==sent;M={base:now,dirty:again};keep(K("mp-meta"),M)}else again=true;
-  }
-  $("#sync").textContent="متزامن ✓";
- }catch(e){if(e===0){busy=false;return sync()}$("#sync").textContent="مزامنة ⚠";toast("فشلت المزامنة: "+e.message)}
- busy=false;if(again)timer=setTimeout(sync,1500);
-}
-function auth(path){
- const email=$("#em").value.trim(), password=$("#pw").value;
- if(!email||password.length<6)return toast("اكتب البريد وكلمة مرور 6 خانات على الأقل");
- api("/auth/v1/"+path,{method:"POST",body:JSON.stringify({email,password})}).then(s=>{
-  const sess=s.session||s;
-  if(!sess?.access_token)return toast("تأكد من بريدك ثم سجّل دخول");
-  A=sess;keep("mp-auth",A);start()
- }).catch(e=>toast("ما تم: "+e.message));
-}
-function signOut(){clearTimeout(timer);A=null;keep("mp-auth",null);$("#dlg").close();$("#sync").textContent="مزامنة";start()}
-const acts={
- signin:()=>auth("token?grant_type=password"),signup:()=>auth("signup"),
- logout:()=>signOut(),
- newlist:()=>ask("اسم القسم أو الشخص","",v=>change(()=>S.lists[uid()]=v,"أضيف القسم")),
- lren:l=>ask("الاسم الجديد",S.lists[l],v=>change(()=>S.lists[l]=v,"تغيّر الاسم")),
- ldel:l=>{const n=S.apps.filter(a=>a.list===l).length;confirmDel(`هل أنت متأكد من حذف قسم «${esc(S.lists[l])}»${n?` وجميع التطبيقات داخله (${n})`:""}؟`,()=>change(()=>{delete S.lists[l];S.apps=S.apps.filter(a=>a.list!==l);view={}},"حُذف القسم"))},
- home:()=>{view={};render()},
- list:id=>{view={list:id};render()},
- open:id=>{view={list:S.apps.find(a=>a.id===id).list,app:id};$("#q").value="";render()},
- newapp:l=>ask("اسم التطبيق","",v=>change(()=>S.apps.push({id:uid(),list:l,name:v,url:"",note:"",tasks:[]}),"تمت الإضافة")),
- link:id=>{const a=S.apps.find(x=>x.id===id);dialog(`<label>رابط المشروع (${esc(a.name)})<input id="u" type="url" dir="ltr" class="full" placeholder="https://..." value="${esc(a.url||"")}"></label>`,()=>{const raw=$("#u").value.trim();if(!raw){change(()=>delete a.url,"تم إزالة الرابط");return}const clean=safeUrl(raw);if(!clean){toast("اكتب رابطاً يبدأ بـ https:// أو http://");return false}change(()=>a.url=clean,"تم حفظ الرابط")})},
- ren:id=>{const a=S.apps.find(a=>a.id===id);ask("الاسم الجديد",a.name,v=>change(()=>a.name=v,"تغيّر الاسم"))},
- del:id=>{const a=S.apps.find(x=>x.id===id);confirmDel(`هل أنت متأكد من حذف تطبيق «${esc(a.name)}» وجميع عناصره (${a.tasks.length})؟`,()=>change(()=>S.apps=S.apps.filter(x=>x.id!==id),"حُذف التطبيق"))},
- rm:(id,el)=>{const a=S.apps.find(x=>x.id===el?.dataset.app)||app(),t=a?.tasks.find(x=>x.id===id);if(!a||!t)return;confirmDel(`هل أنت متأكد من حذف «${esc(t.t)}»؟`,()=>change(()=>a.tasks=a.tasks.filter(x=>x.id!==id),"حُذف العنصر"))},
- edit:(id,el)=>{const a=S.apps.find(x=>x.id===el.dataset.app);view={list:a.list,app:a.id};render();entry(false,a.tasks.find(t=>t.id===id))},
- quick:()=>{const t=$("#quick").value.trim(),p=+$("#qp").value;if(!t)return;change(()=>app().tasks.push(task(t,p,"تعديل")),"تمت الإضافة");$("#qp").value=p;$("#quick").focus()},
- names:()=>{$("#dlg").close();dialog(`<h2>أسماء الأولويات</h2>${P().map((l,i)=>`<input class="full" id="n${i}" value="${l}">`).join("")}`,()=>change(()=>S.pr=PR0.map((d,i)=>$("#n"+i).value.trim()||d),"تغيّرت الأسماء"))},
- up:id=>move(id,-1),down:id=>move(id,1),
- add:()=>entry(false),mic:()=>entry(true),
- sync:()=>sync(),
- theme:()=>{const d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;keep("mp-theme",t)},
- menu:()=>{dialog(`<button class="full" data-a="names">أسماء الأولويات</button><button class="full" id="ex">تصدير نسخة JSON</button><button class="full" id="im">استيراد نسخة JSON</button><button class="full" id="out">تسجيل خروج</button>`,()=>{},"تم");
-  $("#ex").onclick=()=>{const a=document.createElement("a");a.href=window.URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="mashari3-backup.json";a.click()};
-  $("#im").onclick=()=>{$("#dlg").close();$("#file").click()};
-  $("#out").onclick=()=>signOut()}
-};
-function move(id,dir){const a=app(),t=a.tasks.find(x=>x.id===id),g=a.tasks.filter(x=>x.p===t.p),o=g[g.indexOf(t)+dir];if(o)swap(a,t,o)}
-function swap(a,t,o){change(()=>{const i=a.tasks.indexOf(t),j=a.tasks.indexOf(o);a.tasks.splice(i,1);a.tasks.splice(j,0,t);t.p=o.p},"تغيّر الترتيب")}
+    function render() {
+      const projects = loadProjects();
+      list.innerHTML = "";
+      if (!projects.length) {
+        list.innerHTML = '<p style="color: var(--muted);">لا توجد مشاريع مضافة بعد.</p>';
+        return;
+      }
+      projects.forEach((proj, idx) => {
+        const card = document.createElement("article");
+        card.className = "project-card";
+        card.innerHTML = `
+          <h2 class="project-title">${escapeHtml(proj.name)}</h2>
+          <div class="project-actions">
+            <button class="btn-delete" type="button" data-idx="${idx}">حذف</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
 
-document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el||el.dataset.a==="check"||e.target.tagName==="SELECT")return;acts[el.dataset.a](el.dataset.id,el)});
-document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id==="pw")acts.signin();if(e.target.matches(".open"))e.target.click();if(e.target.id==="quick")acts.quick()});
-document.addEventListener("change",e=>{const x=e.target;
- if(x.dataset.a==="check")change(()=>S.apps.find(a=>a.id===x.dataset.app).tasks.find(t=>t.id===x.dataset.id).d=x.checked,"تم التحديث");
- if(x.matches(".pr"))change(()=>S.apps.find(a=>a.id===x.dataset.app).tasks.find(t=>t.id===x.dataset.id).p=+x.value,"تغيّرت الأولوية");
- if(x.id==="fs"){F.s=x.value;render()}
- if(x.id==="fp"){F.p=x.value;render()}
-});
-$("#q").oninput=render;
-document.addEventListener("input",e=>{if(e.target.id==="note"){app().note=e.target.value;save()}});
-let drag;
-document.addEventListener("dragstart",e=>drag=e.target.closest(".task")?.dataset.id);
-document.addEventListener("dragover",e=>{if(drag&&e.target.closest(".task"))e.preventDefault()});
-document.addEventListener("drop",e=>{const o=e.target.closest(".task")?.dataset.id,a=app();if(a&&drag&&o&&o!==drag){e.preventDefault();swap(a,a.tasks.find(t=>t.id===drag),a.tasks.find(t=>t.id===o))}drag=null});
-$("#file").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.pr&&!(d.pr.length===4&&d.pr.every(x=>typeof x==="string")))throw 0;if(!d.apps.every(a=>a.id&&(d.lists||DEF())[a.list]&&a.tasks.every(t=>/^[a-z0-9]+$/.test(t.id)&&PR0[t.p]&&["تعديل","ملاحظة","إضافة"].includes(t.k))&&/^[a-z0-9]+$/.test(a.id)))throw 0;d.lists||=DEF();if(!Object.keys(d.lists).every(k=>/^[a-z0-9]+$/.test(k)))throw 0;change(()=>S=d,"تم الاستيراد")}catch{toast("الملف مو نسخة صحيحة")}e.target.value=""};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
-window.addEventListener("online",sync);
-document.documentElement.dataset.theme=load("mp-theme","light");
-start();
-</script>
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = input.value.trim();
+      if (!name) return;
+      const projects = loadProjects();
+      projects.unshift({ name, createdAt: Date.now() });
+      saveProjects(projects);
+      input.value = "";
+      render();
+    });
+
+    list.addEventListener("click", (e) => {
+      if (!e.target.matches(".btn-delete")) return;
+      const idx = Number(e.target.dataset.idx);
+      const projects = loadProjects();
+      projects.splice(idx, 1);
+      saveProjects(projects);
+      render();
+    });
+
+    render();
+  </script>
 </body>
 </html>
