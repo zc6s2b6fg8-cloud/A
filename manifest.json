@@ -1,11 +1,12 @@
 {
   "name": "مشاريعي",
   "short_name": "مشاريعي",
-  "start_url": "./mashari3.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#F6F7F5",
   "theme_color": "#3F6B62",
   "icons": [
-    { "src": "icon.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "./icon.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
